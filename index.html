@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gestión de Equipos</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <span class="logo-icon">⚽</span>
+      <div>
+        <h1>Panel de Equipos</h1>
+        <p class="subtitle">Gestión de jugadores y pagos de cancha</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Sección: Agregar jugador -->
+    <section class="card" id="section-add">
+      <h2 class="section-title">➕ Agregar Jugador</h2>
+      <div class="form-row">
+        <div class="input-group">
+          <label for="playerName">Nombre del jugador</label>
+          <input type="text" id="playerName" placeholder="Ej: Carlos Gómez" maxlength="40" />
+        </div>
+        <div class="input-group">
+          <label for="teamSelect">Equipo</label>
+          <select id="teamSelect">
+            <option value="">— Seleccionar —</option>
+            <option value="A">⚡ Equipo A</option>
+            <option value="P">🛡️ Equipo P</option>
+          </select>
+        </div>
+        <button id="btnAdd" onclick="addPlayer()">Agregar</button>
+      </div>
+      <p id="addMsg" class="msg"></p>
+    </section>
+
+    <!-- Stats rápidas -->
+    <div class="stats-row">
+      <div class="stat-card" id="stat-total">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-label">Jugadores</span>
+      </div>
+      <div class="stat-card team-a" id="stat-a">
+        <span class="stat-num" id="statA">0</span>
+        <span class="stat-label">⚡ Equipo A</span>
+      </div>
+      <div class="stat-card team-p" id="stat-p">
+        <span class="stat-num" id="statP">0</span>
+        <span class="stat-label">🛡️ Equipo P</span>
+      </div>
+      <div class="stat-card paid" id="stat-paid">
+        <span class="stat-num" id="statPaid">0</span>
+        <span class="stat-label">✅ Pagaron</span>
+      </div>
+    </div>
+
+    <!-- Sección: Lista de jugadores -->
+    <section class="card" id="section-list">
+      <div class="list-header">
+        <h2 class="section-title">👥 Mis Jugadores</h2>
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterPlayers('all', this)">Todos</button>
+          <button class="filter-btn" onclick="filterPlayers('A', this)">⚡ Equipo A</button>
+          <button class="filter-btn" onclick="filterPlayers('P', this)">🛡️ Equipo P</button>
+          <button class="filter-btn" onclick="filterPlayers('unpaid', this)">❌ Sin pagar</button>
+        </div>
+      </div>
+
+      <div id="playerList" class="player-list">
+        <!-- jugadores van aquí -->
+      </div>
+
+      <p id="emptyMsg" class="empty-msg">No hay jugadores registrados aún.</p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Datos guardados localmente en tu navegador &nbsp;•&nbsp; ⚽ Panel de Equipos</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
