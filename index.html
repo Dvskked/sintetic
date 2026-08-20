@@ -2,90 +2,166 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Gestión de Equipos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Panel de Equipos — Gestión de jugadores y control de pagos de cancha de fúftol. Organiza tus equipos y lleva el seguimiento de pagos." />
+  <meta name="theme-color" content="#0d1b2a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Panel de Equipos" />
+  <meta property="og:description" content="Gestión de jugadores y control de pagos de cancha de fútbol." />
+  <meta property="og:locale" content="es_ES" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Panel de Equipos" />
+  <meta name="twitter:description" content="Gestión de jugadores y control de pagos de cancha de fútbol." />
+
+  <title>Panel de Equipos — Gestión de Jugadores y Pagos</title>
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%BD</text></svg>" />
+
   <link rel="stylesheet" href="css/style.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
 
-  <header>
+  <!-- Skip to content -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <header role="banner">
     <div class="header-inner">
-      <span class="logo-icon">⚽</span>
+      <span class="logo-icon" aria-hidden="true">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="18" cy="18" r="17" stroke="#2e7dcc" stroke-width="2"/>
+          <path d="M18 1C18 1 25 10 25 18C25 26 18 35 18 35" stroke="#2e7dcc" stroke-width="1.5"/>
+          <path d="M18 1C18 1 11 10 11 18C11 26 18 35 18 35" stroke="#2e7dcc" stroke-width="1.5"/>
+          <path d="M1 18H35" stroke="#2e7dcc" stroke-width="1.5"/>
+          <path d="M3.5 10H32.5" stroke="#2e7dcc" stroke-width="1.2"/>
+          <path d="M3.5 26H32.5" stroke="#2e7dcc" stroke-width="1.2"/>
+        </svg>
+      </span>
       <div>
         <h1>Panel de Equipos</h1>
         <p class="subtitle">Gestión de jugadores y pagos de cancha</p>
       </div>
+      <div class="header-actions">
+        <button id="btnExport" class="btn-header" title="Exportar datos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="btn-text">Exportar</span>
+        </button>
+        <button id="btnImport" class="btn-header" title="Importar datos">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          <span class="btn-text">Importar</span>
+        </button>
+        <input type="file" id="fileInput" accept=".json" hidden />
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main-content" role="main">
 
     <!-- Sección: Agregar jugador -->
-    <section class="card" id="section-add">
-      <h2 class="section-title">➕ Agregar Jugador</h2>
+    <section class="card" id="section-add" aria-labelledby="title-add">
+      <h2 class="section-title" id="title-add">
+        <svg class="section-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Agregar Jugador
+      </h2>
       <div class="form-row">
         <div class="input-group">
           <label for="playerName">Nombre del jugador</label>
-          <input type="text" id="playerName" placeholder="Ej: Carlos Gómez" maxlength="40" />
+          <input type="text" id="playerName" placeholder="Ej: Carlos Gómez" maxlength="40" autocomplete="off" />
         </div>
         <div class="input-group">
           <label for="teamSelect">Equipo</label>
           <select id="teamSelect">
             <option value="">— Seleccionar —</option>
-            <option value="A">⚡ Equipo A</option>
-            <option value="P">🛡️ Equipo P</option>
+            <option value="A">Equipo A</option>
+            <option value="P">Equipo P</option>
           </select>
         </div>
-        <button id="btnAdd" onclick="addPlayer()">Agregar</button>
+        <button id="btnAdd" type="button">Agregar</button>
       </div>
-      <p id="addMsg" class="msg"></p>
+      <div id="addMsg" class="msg" aria-live="polite"></div>
     </section>
 
     <!-- Stats rápidas -->
-    <div class="stats-row">
+    <div class="stats-row" role="region" aria-label="Estadísticas" aria-live="polite">
       <div class="stat-card" id="stat-total">
         <span class="stat-num" id="statTotal">0</span>
         <span class="stat-label">Jugadores</span>
       </div>
       <div class="stat-card team-a" id="stat-a">
         <span class="stat-num" id="statA">0</span>
-        <span class="stat-label">⚡ Equipo A</span>
+        <span class="stat-label">Equipo A</span>
       </div>
       <div class="stat-card team-p" id="stat-p">
         <span class="stat-num" id="statP">0</span>
-        <span class="stat-label">🛡️ Equipo P</span>
+        <span class="stat-label">Equipo P</span>
       </div>
       <div class="stat-card paid" id="stat-paid">
         <span class="stat-num" id="statPaid">0</span>
-        <span class="stat-label">✅ Pagaron</span>
+        <span class="stat-label">Pagaron</span>
       </div>
     </div>
 
     <!-- Sección: Lista de jugadores -->
-    <section class="card" id="section-list">
+    <section class="card" id="section-list" aria-labelledby="title-list">
       <div class="list-header">
-        <h2 class="section-title">👥 Mis Jugadores</h2>
-        <div class="filters">
-          <button class="filter-btn active" onclick="filterPlayers('all', this)">Todos</button>
-          <button class="filter-btn" onclick="filterPlayers('A', this)">⚡ Equipo A</button>
-          <button class="filter-btn" onclick="filterPlayers('P', this)">🛡️ Equipo P</button>
-          <button class="filter-btn" onclick="filterPlayers('unpaid', this)">❌ Sin pagar</button>
+        <h2 class="section-title" id="title-list">
+          <svg class="section-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Mis Jugadores
+        </h2>
+        <div class="list-controls">
+          <div class="search-box">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="searchInput" placeholder="Buscar jugador..." aria-label="Buscar jugadores por nombre" />
+          </div>
+          <div class="filters" role="group" aria-label="Filtros de jugadores">
+            <button class="filter-btn active" data-filter="all" type="button" aria-pressed="true">Todos</button>
+            <button class="filter-btn" data-filter="A" type="button" aria-pressed="false">Equipo A</button>
+            <button class="filter-btn" data-filter="P" type="button" aria-pressed="false">Equipo P</button>
+            <button class="filter-btn" data-filter="unpaid" type="button" aria-pressed="false">Sin pagar</button>
+          </div>
         </div>
       </div>
 
-      <div id="playerList" class="player-list">
-        <!-- jugadores van aquí -->
+      <div id="playerList" class="player-list" role="list" aria-label="Lista de jugadores">
       </div>
 
-      <p id="emptyMsg" class="empty-msg">No hay jugadores registrados aún.</p>
+      <p id="emptyMsg" class="empty-msg" role="status">No hay jugadores registrados aún.</p>
     </section>
 
   </main>
 
-  <footer>
-    <p>Datos guardados localmente en tu navegador &nbsp;•&nbsp; ⚽ Panel de Equipos</p>
+  <!-- Noscript fallback -->
+  <noscript>
+    <div class="noscript-msg">
+      <p>Esta aplicación requiere JavaScript habilitado para funcionar.</p>
+    </div>
+  </noscript>
+
+  <footer role="contentinfo">
+    <p>Datos guardados localmente en tu navegador &middot; Panel de Equipos</p>
   </footer>
+
+  <!-- Modal de confirmación -->
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal">
+      <h3 id="modalTitle" class="modal-title"></h3>
+      <p id="modalBody" class="modal-body"></p>
+      <div class="modal-actions">
+        <button id="modalCancel" class="btn-modal btn-modal-cancel" type="button">Cancelar</button>
+        <button id="modalConfirm" class="btn-modal btn-modal-confirm" type="button">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
   <script src="js/script.js"></script>
 </body>
